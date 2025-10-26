@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoNube - Tu Red de Apoyo</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilo para la fuente Inter, comúnmente usada con Tailwind */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Clases personalizadas para los botones y elementos con tus colores */
+        .btn-principal {
+            background-color: #4B4BD2; /* Tu color azul/morado (corregido) */
+            color: white;
+        }
+        .btn-principal:hover {
+            background-color: #3a3a9e;
+        }
+        .bg-principal {
+            background-color: #4B4BD2;
+        }
+        .bg-secundario {
+            background-color: #7CC355; /* Tu color verde (corregido) */
+        }
+        .bg-acento {
+            background-color: #B4E1CD; /* Tu color menta */
+        }
+        .text-principal {
+            color: #4B4BD2;
+        }
+        .text-secundario {
+            color: #7CC355;
+        }
+        /* Ocultar vistas por defecto */
+        .view {
+            display: none;
+        }
+        /* Mostrar la vista activa */
+        .view.active {
+            display: block;
+        }
+    </style>
+    <script>
+        // Configuración de Tailwind para usar tus colores personalizados
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Corregí los códigos de color que tenían errores
+                        // #7CC3G55 -> #7CC355 (G no es válido)
+                        // #4B4BB02 -> #4B4BD2 (asumiendo un error tipográfico)
+                        principal: '#4B4BD2',
+                        secundario: '#7CC355',
+                        acento: '#B4E1CD',
+                        claro: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-claro text-gray-800">
+
+    <!-- Encabezado y Navegación -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 sm:mb-0">
+                <!-- 
+                  IMPORTANTE: 
+                  Sube tu archivo 'logo onconeo.png' al mismo repositorio de GitHub que este 'index.html'.
+                  Esta ruta ('./logo onconeo.png') funcionará automáticamente.
+                -->
+                <img src="./logo onconeo.png" alt="Logo OncoNeo" class="h-12 w-auto mr-3"
+                     onerror="this.alt='Logo OncoNeo'; this.src='https://placehold.co/150x50/B4E1CD/4B4BD2?text=OncoNeo';">
+                <span class="text-2xl font-bold text-principal">OncoNube</span>
+            </div>
+            <div class="flex flex-wrap justify-center space-x-2 sm:space-x-4">
+                <button onclick="showView('home')" class="nav-link px-3 py-2 rounded-md font-medium text-gray-700 hover:bg-acento">Inicio</button>
+                <button onclick="showView('log-symptoms')" class="nav-link px-3 py-2 rounded-md font-medium text-gray-700 hover:bg-acento">Síntomas</button>
+                <button onclick="showView('log-chemo')" class="nav-link px-3 py-2 rounded-md font-medium text-gray-700 hover:bg-acento">Quimio</button>
+                <button onclick="showView('resources')" class="nav-link px-3 py-2 rounded-md font-medium text-gray-700 hover:bg-acento">Recursos</button>
+                <button onclick="showView('consult')" class="nav-link px-3 py-2 rounded-md font-medium text-gray-700 hover:bg-acento">Consultar</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="container mx-auto p-6">
+
+        <!-- Vista 1: Inicio -->
+        <section id="home" class="view active text-center">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                <h1 class="text-4xl font-bold text-principal mb-4">¡Bienvenido/a a tu red de apoyo!</h1>
+                <p class="text-xl text-gray-600 mb-6">"Caminando a tu lado, paso a paso. Tu fortaleza nos inspira cada día."</p>
+                <p class="text-lg mb-4">Esta es una herramienta diseñada para ti. Úsala para llevar un registro de tu proceso, encontrar información valiosa y recordar que cuentas con un equipo que te acompaña.</p>
+                
+                <!-- Párrafos añadidos -->
+                <p class="text-lg mb-4">Recibir un diagnóstico oncológico puede traer consigo un torbellino de emociones y nuevos desafíos. Es natural sentirse así, y queremos que sepas que en ONCONEO, entendemos que este camino es único para cada persona, y no tienes que recorrerlo en soledad.</p>
+                <p class="text-lg mb-4">Este enfoque integral es el corazón de nuestra filosofía en ONCONEO, la "Nueva Era de la Oncología": donde te acompañaremos en tu cuidado, y tu bienestar integral es nuestra máxima prioridad.</p>
+                <!-- Fin de párrafos añadidos -->
+                
+                <div class="bg-acento p-4 rounded-lg">
+                    <p class="font-semibold text-secundario">Recuerda: Eres más fuerte de lo que imaginas. Estamos contigo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista 2: Registro de Síntomas -->
+        <section id="log-symptoms" class="view">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto">
+                <h2 class="text-3xl font-bold text-principal mb-6 text-center">Registro de Síntomas</h2>
+                <form id="symptomForm" class="space-y-4">
+                    <div>
+                        <label for="symptomPatientId" class="block text-sm font-medium text-gray-700">Documento de Identidad</label>
+                        <input type="text" id="symptomPatientId" name="patientId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <div>
+                        <label for="symptomDate" class="block text-sm font-medium text-gray-700">Fecha</label>
+                        <input type="date" id="symptomDate" name="date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <div>
+                        <label for="symptomName" class="block text-sm font-medium text-gray-700">Síntoma</label>
+                        <input type="text" id="symptomName" name="symptom" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" placeholder="Ej: Náuseas, fatiga..." required>
+                    </div>
+                    <div>
+                        <label for="symptomIntensity" class="block text-sm font-medium text-gray-700">Intensidad (0-10)</label>
+                        <input type="number" id="symptomIntensity" name="intensity" min="0" max="10" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <div>
+                        <label for="symptomNotes" class="block text-sm font-medium text-gray-700">Notas Adicionales</label>
+                        <textarea id="symptomNotes" name="notes" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" placeholder="¿Ocurrió después de comer? ¿Mejoró con algo?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-principal font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
+                        Guardar Síntoma
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Vista 3: Registro de Días de Quimio -->
+        <section id="log-chemo" class="view">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto">
+                <h2 class="text-3xl font-bold text-principal mb-6 text-center">Registro de Quimioterapia</h2>
+                <form id="chemoForm" class="space-y-4">
+                    <div>
+                        <label for="chemoPatientId" class="block text-sm font-medium text-gray-700">Documento de Identidad</label>
+                        <input type="text" id="chemoPatientId" name="patientId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <div>
+                        <label for="chemoDate" class="block text-sm font-medium text-gray-700">Fecha de Aplicación</label>
+                        <input type="date" id="chemoDate" name="date" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <div>
+                        <label for="chemoCycle" class="block text-sm font-medium text-gray-700">Número de Ciclo</label>
+                        <input type="number" id="chemoCycle" name="cycle" min="1" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" placeholder="Ej: 3" required>
+                    </div>
+                    <div>
+                        <label for="chemoNotes" class="block text-sm font-medium text-gray-700">¿Cómo te sentiste hoy?</label>
+                        <textarea id="chemoNotes" name="notes" rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" placeholder="Cualquier sensación o comentario es valioso"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-principal font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
+                        Guardar Registro de Quimio
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Vista 4: Recursos Educativos -->
+        <section id="resources" class="view">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-principal mb-6 text-center">Recursos Educativos</h2>
+                <p class="text-center text-gray-600 mb-8">Información confiable de fuentes gubernamentales y revisadas por expertos.</p>
+                <div class="space-y-4">
+                    <!-- Recurso 1 -->
+                    <div class="bg-acento bg-opacity-50 p-4 rounded-lg flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <svg class="h-8 w-8 text-secundario" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m0 0a8.485 8.485 0 0011.231-1.218A8.5 8.5 0 0012 6.253zM12 17.747a8.485 8.485 0 01-11.231-1.218A8.5 8.5 0 0112 17.747z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg text-secundario">Instituto Nacional de Cancerología (Colombia)</h3>
+                            <p class="text-gray-700">Recursos, guías y noticias para pacientes y familias del instituto nacional.</p>
+                            <a href="https://www.incancerologia.gov.co/pacientes" target="_blank" rel="noopener noreferrer" class="text-principal font-medium hover:underline">Visitar Sitio</a>
+                        </div>
+                    </div>
+                    <!-- Recurso 2 -->
+                    <div class="bg-acento bg-opacity-50 p-4 rounded-lg flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <svg class="h-8 w-8 text-secundario" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg text-secundario">Instituto Nacional del Cáncer (EE.UU. en Español)</h3>
+                            <p class="text-gray-700">Información detallada y revisada sobre tipos de cáncer, tratamientos y manejo de efectos secundarios.</p>
+                            <a href="https://www.cancer.gov/espanol" target="_blank" rel="noopener noreferrer" class="text-principal font-medium hover:underline">Visitar Sitio</a>
+                        </div>
+                    </div>
+                    <!-- Recurso 3 -->
+                    <div class="bg-acento bg-opacity-50 p-4 rounded-lg flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <svg class="h-8 w-8 text-secundario" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0c-1.657 0-3-.895-3-2s1.343-2 3-2 3-.895 3-2-1.343-2-3-2m0 8c1.11 0 2.08-.402 2.599-1M12 16v1m0-1v-8" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg text-secundario">American Cancer Society (en Español)</h3>
+                            <p class="text-gray-700">Guías completas sobre cómo afrontar el cáncer, apoyo para cuidadores y los últimos avances.</p>
+                            <a href="https://www.cancer.org/es" target="_blank" rel="noopener noreferrer" class="text-principal font-medium hover:underline">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista 5: Consultar Registros -->
+        <section id="consult" class="view">
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-lg mx-auto">
+                <h2 class="text-3xl font-bold text-principal mb-6 text-center">Consultar Mis Registros</h2>
+                <form id="consultForm" class="space-y-4">
+                    <div>
+                        <label for="consultPatientId" class="block text-sm font-medium text-gray-700">Mi Documento de Identidad</label>
+                        <input type="text" id="consultPatientId" name="patientId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-principal focus:border-principal" required>
+                    </div>
+                    <button type="submit" class="w-full btn-principal font-bold py-2 px-4 rounded-md shadow-lg transition duration-300 ease-in-out">
+                        Buscar Registros
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Área de Resultados -->
+            <div id="resultsArea" class="mt-8 max-w-4xl mx-auto hidden">
+                <h3 class="text-2xl font-bold text-secundario mb-4">Mis Síntomas Registrados</h3>
+                <div class="bg-white p-4 rounded-lg shadow-md overflow-x-auto mb-6">
+                    <table class="min-w-full">
+                        <thead class="bg-acento">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Fecha</th>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Síntoma</th>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Intensidad</th>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="symptomsResultsBody">
+                            <!-- Los resultados de síntomas se insertarán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="text-2xl font-bold text-secundario mb-4">Mis Días de Quimio</h3>
+                <div class="bg-white p-4 rounded-lg shadow-md overflow-x-auto">
+                     <table class="min-w-full">
+                        <thead class="bg-acento">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Fecha</th>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Ciclo #</th>
+                                <th class="px-4 py-2 text-left text-sm font-semibold text-principal">Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="chemoResultsBody">
+                            <!-- Los resultados de quimio se insertarán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensaje de Carga / Estado -->
+        <div id="statusMessage" class="fixed top-4 right-4 p-4 rounded-lg shadow-lg text-white max-w-sm hidden" role="alert">
+            <p id="statusText"></p>
+        </div>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-principal text-white text-center p-6 mt-12">
+        <p class="font-semibold text-lg">"Tu valor es nuestra inspiración. Estamos juntos en este camino."</p>
+        <p class="text-sm opacity-80 mt-2">OncoNube - Un proyecto de OncoNeo</p>
+    </footer>
+
+    <script>
+        // --- LÓGICA DE LA APLICACIÓN ---
+
+        // IMPORTANTE: Esta es la URL que obtendrás del PASO 2 de la guía (Google Apps Script).
+        // DEBES REEMPLAZAR 'TU_URL_DE_APPS_SCRIPT_AQUI' con tu URL real.
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-Qdue3TF9ngIupKGN4vesaOjaJ1Dd0130k-5ksFkhJ2Ochv6Dze4RWejSeNL4oj8J/exec';
+
+        const views = document.querySelectorAll('.view');
+        const statusMessage = document.getElementById('statusMessage');
+        const statusText = document.getElementById('statusText');
+
+        // --- Navegación ---
+        function showView(viewId) {
+            views.forEach(view => {
+                if (view.id === viewId) {
+                    view.classList.add('active');
+                } else {
+                    view.classList.remove('active');
+                }
+            });
+            // Ocultar resultados al cambiar de vista
+            if (viewId !== 'consult') {
+                document.getElementById('resultsArea').classList.add('hidden');
+            }
+        }
+        
+        // --- Mostrar Mensajes de Estado ---
+        function showStatus(message, isError = false) {
+            statusText.textContent = message;
+            statusMessage.classList.remove('hidden', 'bg-green-500', 'bg-red-500');
+            statusMessage.classList.add(isError ? 'bg-red-500' : 'bg-green-500');
+            
+            setTimeout(() => {
+                statusMessage.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- Manejo de Formularios (POST) ---
+        
+        // 1. Registro de Síntomas
+        document.getElementById('symptomForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            data.type = 'logSymptom'; // Identificador para el backend
+
+            showStatus('Guardando síntoma...', false);
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8', // Apps Script a veces prefiere text/plain
+                },
+                mode: 'no-cors' // Cambiar a 'cors' si configuras Apps Script para ello
+            })
+            .then(response => {
+                // 'no-cors' no permite leer la respuesta, así que asumimos éxito
+                showStatus('Síntoma guardado con éxito', false);
+                e.target.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showStatus('Error al guardar. Intenta de nuevo.', true);
+            });
+        });
+
+        // 2. Registro de Quimio
+        document.getElementById('chemoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            data.type = 'logChemo'; // Identificador para el backend
+
+            showStatus('Guardando registro de quimio...', false);
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8',
+                },
+                mode: 'no-cors'
+            })
+            .then(response => {
+                showStatus('Registro guardado con éxito', false);
+                e.target.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showStatus('Error al guardar. Intenta de nuevo.', true);
+            });
+        });
+
+        // --- Manejo de Consulta (GET) ---
+        document.getElementById('consultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const patientId = document.getElementById('consultPatientId').value;
+            if (!patientId) {
+                showStatus('Por favor, ingresa un documento de identidad.', true);
+                return;
+            }
+
+            showStatus('Buscando registros...', false);
+            const url = `${GOOGLE_SCRIPT_URL}?action=consult&id=${encodeURIComponent(patientId)}`;
+
+            fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                showStatus('Registros encontrados.', false);
+                displayResults(data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showStatus(`Error al consultar: ${error.message}`, true);
+                document.getElementById('resultsArea').classList.add('hidden');
+            });
+        });
+
+        // --- Mostrar Resultados de Consulta ---
+        function displayResults(data) {
+            const symptomsBody = document.getElementById('symptomsResultsBody');
+            const chemoBody = document.getElementById('chemoResultsBody');
+            const resultsArea = document.getElementById('resultsArea');
+
+            // Limpiar resultados anteriores
+            symptomsBody.innerHTML = '';
+            chemoBody.innerHTML = '';
+
+            // Llenar tabla de síntomas
+            if (data.symptoms && data.symptoms.length > 0) {
+                data.symptoms.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-gray-200';
+                    tr.innerHTML = `
+                        <td class="px-4 py-2">${row.fecha}</td>
+                        <td class="px-4 py-2">${row.sintoma}</td>
+                        <td class="px-4 py-2">${row.intensidad}</td>
+                        <td class="px-4 py-2">${row.notas}</td>
+                    `;
+                    symptomsBody.appendChild(tr);
+                });
+            } else {
+                symptomsBody.innerHTML = '<tr><td colspan="4" class="px-4 py-2 text-center text-gray-500">No hay síntomas registrados.</td></tr>';
+            }
+            
+            // Llenar tabla de quimio
+            if (data.chemo && data.chemo.length > 0) {
+                data.chemo.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-gray-200';
+                    tr.innerHTML = `
+                        <td class="px-4 py-2">${row.fecha}</td>
+                        <td class="px-4 py-2">${row.ciclo}</td>
+                        <td class="px-4 py-2">${row.notas}</td>
+                    `;
+                    chemoBody.appendChild(tr);
+                });
+            } else {
+                chemoBody.innerHTML = '<tr><td colspan="3" class="px-4 py-2 text-center text-gray-500">No hay registros de quimio.</td></tr>';
+            }
+
+            resultsArea.classList.remove('hidden');
+        }
+
+        // Mostrar vista inicial al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            showView('home');
+        });
+
+    </script>
+</body>
+</html>
+
